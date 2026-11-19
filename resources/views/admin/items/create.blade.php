@@ -1,0 +1,128 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Barang Baru')
+@section('page_title', 'Tambah Barang')
+@section('page_subtitle', 'Masukkan peralatan atau barang baru ke dalam sistem inventaris')
+
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card-custom">
+            <div class="card-header-custom">
+                <div>
+                    <h5 class="mb-0 fw-bold">Formulir Tambah Barang</h5>
+                    <p class="mb-0 small text-secondary-custom">Lengkapi detail spesifikasi barang inventaris</p>
+                </div>
+                <a href="{{ route('admin.items.index') }}" class="btn btn-sm btn-outline-custom">
+                    <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar
+                </a>
+            </div>
+
+            <div class="card-body-custom">
+                <form action="{{ route('admin.items.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="item_name" class="form-label-custom">Nama Barang <span class="text-danger">*</span></label>
+                            <input type="text" name="item_name" id="item_name"
+                                   class="form-control form-control-custom @error('item_name') is-invalid @enderror"
+                                   value="{{ old('item_name') }}" required placeholder="Contoh: Proyektor Epson EB-X500">
+                            @error('item_name')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="category_id" class="form-label-custom">Kategori Barang <span class="text-danger">*</span></label>
+                            <select name="category_id" id="category_id" class="form-select form-select-custom @error('category_id') is-invalid @enderror" required>
+                                <option value="">-- Pilih Kategori --</option>
+                                @foreach ($categories as $cat)
+                                    <option value="{{ $cat->id }}" {{ old('category_id') == $cat->id ? 'selected' : '' }}>
+                                        {{ $cat->category_name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('category_id')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label for="item_code" class="form-label-custom">Kode Barang / Barcode <span class="text-danger">*</span></label>
+                            <input type="text" name="item_code" id="item_code"
+                                   class="form-control form-control-custom font-monospace @error('item_code') is-invalid @enderror"
+                                   value="{{ old('item_code') }}" required placeholder="Contoh: ELK-010">
+                            <small class="text-secondary-custom">Kode unik penanda inventaris</small>
+                            @error('item_code')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="stock" class="form-label-custom">Jumlah Stok Awal <span class="text-danger">*</span></label>
+                            <input type="number" name="stock" id="stock"
+                                   class="form-control form-control-custom @error('stock') is-invalid @enderror"
+                                   value="{{ old('stock', 1) }}" min="0" required placeholder="Contoh: 5">
+                            @error('stock')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="condition" class="form-label-custom">Kondisi Fisik <span class="text-danger">*</span></label>
+                            <select name="condition" id="condition" class="form-select form-select-custom @error('condition') is-invalid @enderror" required>
+                                <option value="Baik" {{ old('condition') === 'Baik' ? 'selected' : '' }}>Baik / Sangat Layak</option>
+                                <option value="Rusak Ringan" {{ old('condition') === 'Rusak Ringan' ? 'selected' : '' }}>Rusak Ringan (Bisa Digunakan)</option>
+                                <option value="Perlu Perbaikan" {{ old('condition') === 'Perlu Perbaikan' ? 'selected' : '' }}>Perlu Perbaikan</option>
+                            </select>
+                            @error('condition')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label-custom">Lokasi Penyimpanan <span class="text-danger">*</span></label>
+                        <input type="text" name="location" id="location"
+                               class="form-control form-control-custom @error('location') is-invalid @enderror"
+                               value="{{ old('location') }}" required placeholder="Contoh: Lab Komputer 1 (Lemari A, Rak 2)">
+                        @error('location')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label-custom">Deskripsi Lengkap & Kelengkapan</label>
+                        <textarea name="description" id="description" rows="3"
+                                  class="form-control form-control-custom @error('description') is-invalid @enderror"
+                                  placeholder="Spesifikasi, perlengkapan bawaan (kabel, tas, adaptor), atau panduan penggunaan...">{{ old('description') }}</textarea>
+                        @error('description')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="image" class="form-label-custom">Upload Foto Barang</label>
+                        <input type="file" name="image" id="image" accept="image/*"
+                               class="form-control form-control-custom @error('image') is-invalid @enderror">
+                        <small class="text-secondary-custom">Format: JPG, JPEG, PNG, WEBP. Maksimal 2MB.</small>
+                        @error('image')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                        <a href="{{ route('admin.items.index') }}" class="btn btn-outline-custom">Batal</a>
+                        <button type="submit" class="btn btn-primary-custom px-4">
+                            <i class="bi bi-save me-1"></i> Simpan Barang
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
