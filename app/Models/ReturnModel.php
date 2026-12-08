@@ -6,3 +6,4 @@ class ReturnModel extends LoanReturn
 {
     // Alias to LoanReturn for compatibility
 }
+

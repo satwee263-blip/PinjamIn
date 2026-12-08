@@ -112,9 +112,9 @@
                                         <small class="text-secondary-custom font-monospace">{{ $detail->item->item_code ?? '-' }}</small>
                                     </td>
                                     <td>{{ $detail->item->category->category_name ?? '-' }}</td>
-                                    <td><i class="bi bi-geo-alt text-success me-1"></i> {{ $detail->item->location ?? '-' }}</td>
+                                    <td><i class="bi bi-geo-alt text-secondary-custom me-1"></i> {{ $detail->item->location ?? '-' }}</td>
                                     <td>
-                                        <span class="badge {{ ($detail->item->stock ?? 0) >= $detail->quantity ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }} px-2 py-1">
+                                        <span class="badge-status {{ ($detail->item->stock ?? 0) >= $detail->quantity ? 'badge-approved' : 'badge-rejected' }}">
                                             {{ $detail->item->stock ?? 0 }} unit
                                         </span>
                                     </td>
@@ -128,14 +128,14 @@
                 </div>
 
                 <!-- Keperluan -->
-                <div class="p-3 rounded-3 mb-3" style="background-color: var(--app-bg); border: 1px solid var(--border-color);">
+                <div class="p-3 rounded-3 mb-3" style="background-color: var(--surface-alt); border: 1px solid var(--border-color);">
                     <h6 class="fw-bold small text-uppercase text-secondary-custom mb-1">Keperluan & Alasan Siswa:</h6>
                     <p class="mb-0 text-dark" style="line-height: 1.6;">{{ $loan->purpose }}</p>
                 </div>
 
                 <!-- Jika sudah returned -->
                 @if ($loan->status === 'returned' && $loan->return)
-                    <div class="card-custom border-info mb-0" style="background-color: #F0F9FF;">
+                    <div class="card-custom border-info mb-0" style="background-color: var(--info-soft);">
                         <div class="card-header-custom bg-transparent border-info-subtle">
                             <div class="fw-bold text-info-emphasis">
                                 <i class="bi bi-check2-circle me-1"></i> Catatan Pengembalian Barang
@@ -154,7 +154,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <span class="text-secondary-custom d-block">Kondisi Barang:</span>
-                                    <strong class="text-success">{{ $loan->return->condition }}</strong>
+                                    <strong class="text-dark">{{ $loan->return->condition }}</strong>
                                 </div>
                                 @if ($loan->return->notes)
                                     <div class="col-12 pt-2 border-top">
@@ -186,8 +186,8 @@
             </div>
 
             <div class="small d-flex flex-column gap-2 text-secondary-custom">
-                <div><i class="bi bi-envelope text-success me-2"></i> {{ $loan->user->email ?? '-' }}</div>
-                <div><i class="bi bi-clock-history text-success me-2"></i> Total pinjaman siswa ini: {{ $loan->user->loans()->count() }} kali</div>
+                <div><i class="bi bi-envelope text-secondary-custom me-2"></i> {{ $loan->user->email ?? '-' }}</div>
+                <div><i class="bi bi-clock-history text-secondary-custom me-2"></i> Total pinjaman siswa ini: {{ $loan->user->loans()->count() }} kali</div>
             </div>
         </div>
 
@@ -197,20 +197,20 @@
             <div class="small d-flex flex-column gap-3">
                 <div>
                     <span class="text-secondary-custom d-block">Tanggal Pengajuan:</span>
-                    <strong class="text-dark">{{ $loan->created_at->translatedFormat('d M Y, H:i') }} WIB</strong>
+                    <strong class="" style="color:var(--text);">{{ $loan->created_at->translatedFormat('d M Y, H:i') }} WIB</strong>
                 </div>
                 <div>
                     <span class="text-secondary-custom d-block">Tanggal Mulai Pinjam:</span>
-                    <strong class="text-dark">{{ \Carbon\Carbon::parse($loan->loan_date)->translatedFormat('d M Y') }}</strong>
+                    <strong class="" style="color:var(--text);">{{ \Carbon\Carbon::parse($loan->loan_date)->translatedFormat('d M Y') }}</strong>
                 </div>
                 <div>
                     <span class="text-secondary-custom d-block">Batas Rencana Kembali:</span>
-                    <strong class="text-dark">{{ \Carbon\Carbon::parse($loan->due_date)->translatedFormat('d M Y') }}</strong>
+                    <strong class="" style="color:var(--text);">{{ \Carbon\Carbon::parse($loan->due_date)->translatedFormat('d M Y') }}</strong>
                 </div>
                 @if ($loan->approver)
                     <div class="pt-2 border-top">
                         <span class="text-secondary-custom d-block">Diverifikasi Oleh:</span>
-                        <strong class="text-dark">{{ $loan->approver->name }}</strong>
+                        <strong class="" style="color:var(--text);">{{ $loan->approver->name }}</strong>
                     </div>
                 @endif
             </div>
@@ -218,3 +218,4 @@
     </div>
 </div>
 @endsection
+

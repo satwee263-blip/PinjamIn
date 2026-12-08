@@ -1,88 +1,72 @@
-@extends('layouts.auth')
+﻿@extends('layouts.auth')
 
-@section('title', 'Masuk ke Akun')
+@section('title', 'Masuk')
 
 @section('content')
-<div class="mb-4">
-    <h3 class="fw-bold mb-1" style="color: var(--main-text);">Selamat Datang</h3>
-    <p class="text-secondary-custom small mb-0">Silakan masuk menggunakan akun siswa atau administrator.</p>
+<div class="auth-form-header">
+    <h1>Masuk ke akun</h1>
+    <p>Gunakan akun siswa atau administrator untuk mengakses PinjamIn.</p>
 </div>
 
-<form action="{{ route('login') }}" method="POST">
+<form action="{{ route('login') }}" method="POST" novalidate>
     @csrf
 
     <div class="mb-3">
-        <label for="email" class="form-label-custom">Alamat Email</label>
-        <div class="input-group">
-            <span class="input-group-text bg-white border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
-                <i class="bi bi-envelope"></i>
-            </span>
-            <input type="email" class="form-control form-control-custom border-start-0 ps-0 @error('email') is-invalid @enderror"
-                   id="email" name="email" value="{{ old('email') }}" required autofocus placeholder="contoh: ahmad@pinjamin.sch.id">
+        <label for="email" class="form-label-custom">Alamat email</label>
+        <div class="input-icon-wrap">
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+            <input type="email" class="form-control-custom @error('email') is-invalid @enderror"
+                   id="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="email"
+                   placeholder="nama@sekolah.sch.id">
         </div>
         @error('email')
-            <div class="text-danger small mt-1">{{ $message }}</div>
+            <div class="invalid-feedback-custom">{{ $message }}</div>
         @enderror
     </div>
 
     <div class="mb-3">
-        <div class="d-flex justify-content-between align-items-center">
-            <label for="password" class="form-label-custom">Password</label>
-        </div>
-        <div class="input-group">
-            <span class="input-group-text bg-white border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
-                <i class="bi bi-lock"></i>
-            </span>
-            <input type="password" class="form-control form-control-custom border-start-0 ps-0 @error('password') is-invalid @enderror"
-                   id="password" name="password" required placeholder="Masukkan password Anda">
-            <button class="btn btn-outline-secondary border border-start-0 bg-white" type="button" id="togglePassword" style="border-color: var(--border-color) !important;">
-                <i class="bi bi-eye text-muted" id="eyeIcon"></i>
+        <label for="password" class="form-label-custom">Kata sandi</label>
+        <div class="input-icon-wrap">
+            <i class="bi bi-lock" aria-hidden="true"></i>
+            <input type="password" class="form-control-custom @error('password') is-invalid @enderror"
+                   id="password" name="password" required autocomplete="current-password"
+                   placeholder="Masukkan kata sandi" style="padding-right:44px;">
+            <button class="btn-ghost-custom btn-icon position-absolute top-50 end-0 translate-middle-y me-1" type="button" id="togglePassword" aria-label="Tampilkan kata sandi">
+                <i class="bi bi-eye" id="eyeIcon" aria-hidden="true"></i>
             </button>
         </div>
         @error('password')
-            <div class="text-danger small mt-1">{{ $message }}</div>
+            <div class="invalid-feedback-custom">{{ $message }}</div>
         @enderror
     </div>
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div class="form-check">
-            <input class="form-check-input" type="checkbox" name="remember" id="remember" style="cursor: pointer;">
-            <label class="form-check-label small text-secondary-custom" for="remember" style="cursor: pointer;">
-                Ingat saya di perangkat ini
-            </label>
+            <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+            <label class="form-check-label small text-secondary-custom" for="remember">Ingat saya</label>
         </div>
     </div>
 
-    <button type="submit" class="btn btn-primary-custom w-100 py-2 fs-6 mb-3">
-        <i class="bi bi-box-arrow-in-right me-2"></i> Masuk Sekarang
-    </button>
+    <button type="submit" class="btn-primary-custom w-100 mb-0">Masuk ke dashboard</button>
 </form>
 
-<div class="text-center pt-2">
-    <p class="small text-secondary-custom mb-0">
-        Belum memiliki akun siswa?
-        <a href="{{ route('register') }}" class="fw-bold text-success text-decoration-none">Daftar Akun Siswa</a>
-    </p>
-</div>
+<div class="auth-divider">Akses baru</div>
 
-<!-- Akun Bawaan (Seeder Demo Hint) -->
-<div class="mt-4 p-3 rounded-3" style="background-color: var(--light-green-subtle); border: 1px dashed var(--border-color);">
-    <div class="small fw-bold mb-2" style="color: var(--dark-green);">
-        <i class="bi bi-info-circle me-1"></i> Akun Demo Seeder:
-    </div>
-    <div class="row g-2 small">
-        <div class="col-6">
-            <button type="button" class="btn btn-sm btn-outline-success w-100 text-start py-1 px-2 text-truncate" onclick="fillLogin('admin@pinjamin.sch.id', 'password123')">
-                <i class="bi bi-shield-lock me-1"></i> Admin
-            </button>
-        </div>
-        <div class="col-6">
-            <button type="button" class="btn btn-sm btn-outline-success w-100 text-start py-1 px-2 text-truncate" onclick="fillLogin('ahmad@pinjamin.sch.id', 'password123')">
-                <i class="bi bi-person me-1"></i> Siswa (Ahmad)
-            </button>
+<p class="small text-secondary-custom mb-0 text-center">
+    Belum memiliki akun siswa?
+    <a href="{{ route('register') }}" class="fw-semibold" style="color:var(--text);">Daftar akun siswa</a>
+</p>
+
+<details class="auth-demo">
+    <summary>Akun demo untuk pengujian</summary>
+    <div class="auth-demo-body">
+        <p class="small text-secondary-custom mb-2 mt-2">Gunakan akun seeder jika tersedia di lingkungan lokal.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn-outline-custom btn-sm-custom" onclick="fillLogin('admin@pinjamin.sch.id','password123')">Isi akun admin</button>
+            <button type="button" class="btn-outline-custom btn-sm-custom" onclick="fillLogin('ahmad@pinjamin.sch.id','password123')">Isi akun siswa</button>
         </div>
     </div>
-</div>
+</details>
 
 @push('scripts')
 <script>
@@ -90,22 +74,19 @@
         document.getElementById('email').value = email;
         document.getElementById('password').value = pass;
     }
-
-    const toggleBtn = document.getElementById('togglePassword');
-    const passInput = document.getElementById('password');
-    const eyeIcon = document.getElementById('eyeIcon');
-
-    if (toggleBtn) {
+    (function () {
+        const toggleBtn = document.getElementById('togglePassword');
+        const passInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+        if (!toggleBtn || !passInput) return;
         toggleBtn.addEventListener('click', function () {
-            if (passInput.type === 'password') {
-                passInput.type = 'text';
-                eyeIcon.classList.replace('bi-eye', 'bi-eye-slash');
-            } else {
-                passInput.type = 'password';
-                eyeIcon.classList.replace('bi-eye-slash', 'bi-eye');
-            }
+            const hidden = passInput.type === 'password';
+            passInput.type = hidden ? 'text' : 'password';
+            eyeIcon.classList.toggle('bi-eye', !hidden);
+            eyeIcon.classList.toggle('bi-eye-slash', hidden);
+            toggleBtn.setAttribute('aria-label', hidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
         });
-    }
+    })();
 </script>
 @endpush
 @endsection

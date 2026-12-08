@@ -83,3 +83,4 @@ class CategoryController extends Controller
             ->with('success', 'Kategori barang berhasil dihapus.');
     }
 }
+

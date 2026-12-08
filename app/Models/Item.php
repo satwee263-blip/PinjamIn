@@ -32,3 +32,4 @@ class Item extends Model
         return $this->hasMany(LoanDetail::class, 'item_id');
     }
 }
+

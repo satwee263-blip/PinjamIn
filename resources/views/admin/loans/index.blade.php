@@ -7,19 +7,19 @@
 @section('content')
 <!-- Filter Status Badges Navigation -->
 <div class="d-flex flex-wrap gap-2 mb-4">
-    <a href="{{ route('admin.loans.index') }}" class="btn btn-sm {{ !$status ? 'btn-primary-custom' : 'btn-outline-custom bg-white' }}">
+    <a href="{{ route('admin.loans.index') }}" class="btn btn-sm {{ !$status ? 'btn-primary-custom' : 'btn-outline-custom ' }}">
         Semua Pengajuan <span class="badge bg-secondary ms-1">{{ $counts['all'] }}</span>
     </a>
-    <a href="{{ route('admin.loans.index', ['status' => 'pending']) }}" class="btn btn-sm {{ $status === 'pending' ? 'btn-primary-custom' : 'btn-outline-custom bg-white' }}">
-        <i class="bi bi-hourglass-split me-1 text-warning"></i> Menunggu Persetujuan <span class="badge bg-warning text-dark ms-1">{{ $counts['pending'] }}</span>
+    <a href="{{ route('admin.loans.index', ['status' => 'pending']) }}" class="btn btn-sm {{ $status === 'pending' ? 'btn-primary-custom' : 'btn-outline-custom ' }}">
+        <i class="bi bi-hourglass-split me-1 text-warning"></i> Menunggu Persetujuan <span class="badge bg-warning ms-1">{{ $counts['pending'] }}</span>
     </a>
-    <a href="{{ route('admin.loans.index', ['status' => 'approved']) }}" class="btn btn-sm {{ $status === 'approved' ? 'btn-primary-custom' : 'btn-outline-custom bg-white' }}">
-        <i class="bi bi-check2-circle me-1 text-success"></i> Disetujui (Aktif) <span class="badge bg-success ms-1">{{ $counts['approved'] }}</span>
+    <a href="{{ route('admin.loans.index', ['status' => 'approved']) }}" class="btn btn-sm {{ $status === 'approved' ? 'btn-primary-custom' : 'btn-outline-custom ' }}">
+        <i class="bi bi-check2-circle me-1 text-secondary-custom"></i> Disetujui (Aktif) <span class="badge bg-secondary ms-1">{{ $counts['approved'] }}</span>
     </a>
-    <a href="{{ route('admin.loans.index', ['status' => 'returned']) }}" class="btn btn-sm {{ $status === 'returned' ? 'btn-primary-custom' : 'btn-outline-custom bg-white' }}">
+    <a href="{{ route('admin.loans.index', ['status' => 'returned']) }}" class="btn btn-sm {{ $status === 'returned' ? 'btn-primary-custom' : 'btn-outline-custom ' }}">
         <i class="bi bi-arrow-return-left me-1 text-info"></i> Dikembalikan <span class="badge bg-info ms-1">{{ $counts['returned'] }}</span>
     </a>
-    <a href="{{ route('admin.loans.index', ['status' => 'rejected']) }}" class="btn btn-sm {{ $status === 'rejected' ? 'btn-primary-custom' : 'btn-outline-custom bg-white' }}">
+    <a href="{{ route('admin.loans.index', ['status' => 'rejected']) }}" class="btn btn-sm {{ $status === 'rejected' ? 'btn-primary-custom' : 'btn-outline-custom ' }}">
         <i class="bi bi-x-circle me-1 text-danger"></i> Ditolak <span class="badge bg-danger ms-1">{{ $counts['rejected'] }}</span>
     </a>
 </div>
@@ -32,7 +32,7 @@
         <div class="col-lg-4 col-md-6">
             <label for="search" class="form-label-custom">Cari Transaksi</label>
             <div class="input-group">
-                <span class="input-group-text bg-white border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
+                <span class="input-group-text  border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
                     <i class="bi bi-search"></i>
                 </span>
                 <input type="text" name="search" id="search" value="{{ $search }}"
@@ -97,7 +97,7 @@
                             </td>
                             <td>
                                 @foreach ($loan->loanDetails as $detail)
-                                    <span class="badge bg-light text-dark border px-2 py-1">{{ $detail->quantity }} unit</span>
+                                    <span class="badge border px-2 py-1">{{ $detail->quantity }} unit</span>
                                 @endforeach
                             </td>
                             <td>
@@ -191,3 +191,4 @@
     </div>
 </div>
 @endsection
+

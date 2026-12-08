@@ -12,7 +12,7 @@
             <form action="{{ route('admin.items.index') }}" method="GET" class="row g-2">
                 <div class="col-md-6">
                     <div class="input-group">
-                        <span class="input-group-text bg-white border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
+                        <span class="input-group-text  border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
                             <i class="bi bi-search"></i>
                         </span>
                         <input type="text" name="search" value="{{ $search }}"
@@ -72,11 +72,11 @@
                         <tr>
                             <td>
                                 <div class="d-flex align-items-center gap-3">
-                                    <div style="width: 46px; height: 46px; border-radius: 10px; background: #EEF7F2; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;">
+                                    <div style="width: 46px; height: 46px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;">
                                         @if ($item->image)
                                             <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->item_name }}" style="width: 100%; height: 100%; object-fit: cover;">
                                         @else
-                                            <i class="bi bi-box-seam text-success fs-5"></i>
+                                            <i class="bi bi-box-seam text-secondary-custom fs-5"></i>
                                         @endif
                                     </div>
                                     <div>
@@ -86,32 +86,32 @@
                                 </div>
                             </td>
                             <td>
-                                <span class="badge bg-light text-secondary border">
+                                <span class="badge badge-status badge-neutral">
                                     {{ $item->category->category_name ?? '-' }}
                                 </span>
                             </td>
                             <td>
                                 @if ($item->stock > 4)
-                                    <span class="badge bg-success-subtle text-success px-2 py-1 fw-bold fs-6">
+                                    <span class="badge-status badge-approved">
                                         {{ $item->stock }} unit
                                     </span>
                                 @elseif ($item->stock > 0)
-                                    <span class="badge bg-warning-subtle text-warning-emphasis px-2 py-1 fw-bold fs-6">
+                                    <span class="badge-status badge-pending">
                                         {{ $item->stock }} unit (Menipis)
                                     </span>
                                 @else
-                                    <span class="badge bg-danger-subtle text-danger px-2 py-1 fw-bold fs-6">
+                                    <span class="badge-status badge-rejected">
                                         0 unit (Habis)
                                     </span>
                                 @endif
                             </td>
                             <td>
-                                <span class="badge bg-light text-dark border">
-                                    <i class="bi bi-shield-check text-success me-1"></i> {{ $item->condition }}
+                                <span class="badge-status badge-neutral">
+                                    <i class="bi bi-shield-check me-1"></i> {{ $item->condition }}
                                 </span>
                             </td>
                             <td>
-                                <small class="text-secondary-custom"><i class="bi bi-geo-alt text-success me-1"></i> {{ $item->location }}</small>
+                                <small class="text-secondary-custom"><i class="bi bi-geo-alt text-secondary-custom me-1"></i> {{ $item->location }}</small>
                             </td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm">
@@ -152,3 +152,4 @@
     </div>
 </div>
 @endsection
+

@@ -228,3 +228,4 @@ class ItemController extends Controller
             ->with('success', 'Barang berhasil dihapus dari inventaris.');
     }
 }
+

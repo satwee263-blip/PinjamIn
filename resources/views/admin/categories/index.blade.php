@@ -88,7 +88,7 @@
                                         </small>
                                     </td>
                                     <td>
-                                        <span class="badge bg-light text-success border px-2 py-1 fw-bold">
+                                        <span class="badge-status badge-neutral">
                                             {{ $cat->items_count }} item
                                         </span>
                                     </td>
@@ -159,3 +159,4 @@
     </div>
 </div>
 @endsection
+

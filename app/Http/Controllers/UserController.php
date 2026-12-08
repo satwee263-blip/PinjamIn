@@ -137,3 +137,4 @@ class UserController extends Controller
             ->with('success', 'Akun pengguna berhasil dihapus.');
     }
 }
+

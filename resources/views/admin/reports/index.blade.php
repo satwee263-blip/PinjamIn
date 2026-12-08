@@ -49,7 +49,7 @@
         <div class="stat-card">
             <div>
                 <div class="stat-label">Total Transaksi Sesuai Filter</div>
-                <div class="stat-value text-success">{{ $totalLoans }}</div>
+                <div class="stat-value">{{ $totalLoans }}</div>
                 <div class="small text-secondary-custom mt-1">Data peminjaman terekam</div>
             </div>
             <div class="stat-icon stat-icon-green">
@@ -131,7 +131,7 @@
                             </td>
                             <td>
                                 @if ($loan->return)
-                                    <span class="text-success fw-bold">{{ \Carbon\Carbon::parse($loan->return->return_date)->translatedFormat('d M Y') }}</span>
+                                    <span class="fw-bold text-dark">{{ \Carbon\Carbon::parse($loan->return->return_date)->translatedFormat('d M Y') }}</span>
                                 @else
                                     <span class="text-muted">-</span>
                                 @endif
@@ -159,3 +159,4 @@
     </div>
 </div>
 @endsection
+

@@ -1,240 +1,158 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard Administrator')
+@section('title', 'Dashboard Admin')
 @section('page_title', 'Dashboard Administrator')
-@section('page_subtitle', 'Ringkasan operasional dan statistik inventaris peminjaman PinjamIn')
+@section('page_subtitle', 'Ringkasan operasional inventaris dan peminjaman')
 
 @section('content')
-<!-- Metric Cards Row 1: Data Master -->
-<div class="row g-3 mb-3">
+<div class="row g-3 section-gap">
     <div class="col-sm-6 col-xl-3">
         <div class="stat-card">
             <div>
-                <div class="stat-label">Total Barang</div>
+                <div class="stat-label">Total barang</div>
                 <div class="stat-value">{{ $totalItems }}</div>
-                <div class="small text-secondary-custom mt-1">Item inventaris aktif</div>
+                <p class="stat-meta">Item inventaris</p>
             </div>
-            <div class="stat-icon stat-icon-green">
-                <i class="bi bi-box-seam"></i>
-            </div>
+            <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
         </div>
     </div>
-
     <div class="col-sm-6 col-xl-3">
         <div class="stat-card">
             <div>
-                <div class="stat-label">Total Kategori</div>
+                <div class="stat-label">Kategori</div>
                 <div class="stat-value">{{ $totalCategories }}</div>
-                <div class="small text-secondary-custom mt-1">Kategori barang</div>
+                <p class="stat-meta">Kelompok barang</p>
             </div>
-            <div class="stat-icon stat-icon-dark">
-                <i class="bi bi-tags"></i>
-            </div>
+            <div class="stat-icon"><i class="bi bi-tags"></i></div>
         </div>
     </div>
-
     <div class="col-sm-6 col-xl-3">
         <div class="stat-card">
             <div>
-                <div class="stat-label">Total Siswa</div>
+                <div class="stat-label">Siswa terdaftar</div>
                 <div class="stat-value">{{ $totalStudents }}</div>
-                <div class="small text-secondary-custom mt-1">Akun siswa terdaftar</div>
+                <p class="stat-meta">Akun siswa</p>
             </div>
-            <div class="stat-icon stat-icon-info">
-                <i class="bi bi-people"></i>
-            </div>
+            <div class="stat-icon"><i class="bi bi-people"></i></div>
         </div>
     </div>
-
     <div class="col-sm-6 col-xl-3">
         <div class="stat-card">
             <div>
-                <div class="stat-label">Total Peminjaman</div>
+                <div class="stat-label">Total peminjaman</div>
                 <div class="stat-value">{{ $totalLoans }}</div>
-                <div class="small text-secondary-custom mt-1">Seluruh riwayat transaksi</div>
+                <p class="stat-meta">Seluruh transaksi</p>
             </div>
-            <div class="stat-icon stat-icon-green">
-                <i class="bi bi-journal-check"></i>
-            </div>
+            <div class="stat-icon"><i class="bi bi-clipboard-check"></i></div>
         </div>
     </div>
 </div>
 
-<!-- Metric Cards Row 2: Status Transaksi -->
-<div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-4">
-        <div class="stat-card border-warning-subtle" style="background-color: #FFFDF8;">
+<div class="row g-3 section-gap">
+    <div class="col-md-4">
+        <div class="stat-card">
             <div>
-                <div class="stat-label text-warning-emphasis">Menunggu Persetujuan</div>
-                <div class="stat-value text-warning-emphasis">{{ $pendingLoansCount }}</div>
-                <div class="small text-secondary-custom mt-1">Butuh verifikasi admin</div>
+                <div class="stat-label">Menunggu persetujuan</div>
+                <div class="stat-value">{{ $pendingLoansCount }}</div>
+                <p class="stat-meta">Perlu verifikasi</p>
             </div>
-            <div class="stat-icon stat-icon-warning">
-                <i class="bi bi-hourglass-split"></i>
-            </div>
+            <div class="stat-icon stat-icon-warning"><i class="bi bi-hourglass-split"></i></div>
         </div>
     </div>
-
-    <div class="col-sm-6 col-xl-4">
-        <div class="stat-card border-success-subtle" style="background-color: #F8FCFA;">
+    <div class="col-md-4">
+        <div class="stat-card">
             <div>
-                <div class="stat-label text-success-emphasis">Peminjaman Aktif</div>
-                <div class="stat-value text-success-emphasis">{{ $activeLoansCount }}</div>
-                <div class="small text-secondary-custom mt-1">Sedang berada di siswa</div>
+                <div class="stat-label">Peminjaman aktif</div>
+                <div class="stat-value">{{ $activeLoansCount }}</div>
+                <p class="stat-meta">Sedang dipinjam</p>
             </div>
-            <div class="stat-icon stat-icon-green">
-                <i class="bi bi-box-arrow-up-right"></i>
-            </div>
+            <div class="stat-icon"><i class="bi bi-arrow-up-right-circle"></i></div>
         </div>
     </div>
-
-    <div class="col-sm-6 col-xl-4">
-        <div class="stat-card border-info-subtle" style="background-color: #F8FBFE;">
+    <div class="col-md-4">
+        <div class="stat-card">
             <div>
-                <div class="stat-label text-info-emphasis">Pengembalian Selesai</div>
-                <div class="stat-value text-info-emphasis">{{ $returnedLoansCount }}</div>
-                <div class="small text-secondary-custom mt-1">Telah dikembalikan aman</div>
+                <div class="stat-label">Selesai dikembalikan</div>
+                <div class="stat-value">{{ $returnedLoansCount }}</div>
+                <p class="stat-meta">Transaksi selesai</p>
             </div>
-            <div class="stat-icon stat-icon-info">
-                <i class="bi bi-arrow-return-left"></i>
-            </div>
+            <div class="stat-icon stat-icon-info"><i class="bi bi-check2-all"></i></div>
         </div>
     </div>
 </div>
 
-<!-- Quick Action Strip -->
-<div class="card-custom p-3 mb-4" style="background-color: var(--light-green-subtle); border-color: #C5E6D8;">
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-        <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-lightning-charge-fill text-success fs-5"></i>
-            <span class="fw-bold" style="color: var(--dark-green);">Aksi Cepat Admin:</span>
+<section class="surface section-gap">
+    <div class="surface-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+            <h2 class="surface-title">Aksi cepat</h2>
+            <p class="surface-subtitle">Akses tugas administrasi yang sering digunakan.</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a href="{{ route('admin.items.create') }}" class="btn btn-sm btn-primary-custom">
-                <i class="bi bi-plus-circle me-1"></i> Tambah Barang Baru
-            </a>
-            <a href="{{ route('admin.loans.index', ['status' => 'pending']) }}" class="btn btn-sm btn-outline-custom">
-                <i class="bi bi-clipboard2-check me-1"></i> Review Pengajuan ({{ $pendingLoansCount }})
-            </a>
-            <a href="{{ route('admin.returns.index') }}" class="btn btn-sm btn-outline-custom">
-                <i class="bi bi-arrow-return-left me-1"></i> Catat Pengembalian Barang
-            </a>
-            <a href="{{ route('admin.reports.index') }}" class="btn btn-sm btn-outline-custom">
-                <i class="bi bi-printer me-1"></i> Buka Laporan
-            </a>
+            <a href="{{ route('admin.items.create') }}" class="btn-primary-custom btn-sm-custom">Tambah barang</a>
+            <a href="{{ route('admin.loans.index', ['status' => 'pending']) }}" class="btn-outline-custom btn-sm-custom">Review pengajuan</a>
+            <a href="{{ route('admin.returns.index') }}" class="btn-outline-custom btn-sm-custom">Catat pengembalian</a>
+            <a href="{{ route('admin.reports.index') }}" class="btn-outline-custom btn-sm-custom">Laporan</a>
         </div>
     </div>
-</div>
+</section>
 
 <div class="row g-4">
-    <!-- Tabel Pengajuan Peminjaman Terbaru -->
     <div class="col-lg-8">
-        <div class="card-custom h-100">
-            <div class="card-header-custom">
-                <div>
-                    <h5 class="mb-0 fw-bold">Pengajuan Peminjaman Terbaru</h5>
-                    <p class="mb-0 small text-secondary-custom">Daftar transaksi masuk yang perlu diperhatikan</p>
-                </div>
-                <a href="{{ route('admin.loans.index') }}" class="btn btn-sm btn-outline-custom">
-                    Semua Pengajuan
-                </a>
+        <section class="surface h-100">
+            <div class="surface-header">
+                <div><h2 class="surface-title">Pengajuan terbaru</h2><p class="surface-subtitle">Transaksi yang baru masuk.</p></div>
+                <a href="{{ route('admin.loans.index') }}" class="btn-outline-custom btn-sm-custom">Semua pengajuan</a>
             </div>
-            <div class="card-body-custom p-0">
+            <div class="surface-body p-0">
                 @if ($recentApplications->count() > 0)
-                    <div class="table-custom-container">
-                        <table class="table-custom">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Peminjam</th>
-                                    <th>Barang Dipinjam</th>
-                                    <th>Tgl Pinjam</th>
-                                    <th>Status</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($recentApplications as $loan)
-                                    <tr>
-                                        <td class="fw-bold font-monospace">#{{ str_pad($loan->id, 4, '0', STR_PAD_LEFT) }}</td>
-                                        <td>
-                                            <div class="fw-bold text-dark">{{ $loan->user->name ?? 'User' }}</div>
-                                            <small class="text-secondary-custom">NIS: {{ $loan->user->nis ?? '-' }}</small>
-                                        </td>
-                                        <td>
-                                            @foreach ($loan->loanDetails as $detail)
-                                                <div class="text-dark small">
-                                                    <strong>{{ $detail->item->item_name ?? 'Barang' }}</strong> ({{ $detail->quantity }} unit)
-                                                </div>
-                                            @endforeach
-                                        </td>
-                                        <td>{{ \Carbon\Carbon::parse($loan->loan_date)->translatedFormat('d M Y') }}</td>
-                                        <td>
-                                            @if ($loan->status === 'pending')
-                                                <span class="badge-custom badge-pending"><i class="bi bi-clock"></i> Pending</span>
-                                            @elseif ($loan->status === 'approved')
-                                                <span class="badge-custom badge-approved"><i class="bi bi-check2"></i> Disetujui</span>
-                                            @elseif ($loan->status === 'returned')
-                                                <span class="badge-custom badge-returned"><i class="bi bi-arrow-counterclockwise"></i> Kembali</span>
-                                            @elseif ($loan->status === 'rejected')
-                                                <span class="badge-custom badge-rejected"><i class="bi bi-x"></i> Ditolak</span>
-                                            @endif
-                                        </td>
-                                        <td>
-                                            <a href="{{ route('admin.loans.show', $loan->id) }}" class="btn btn-sm btn-outline-custom py-1 px-2" title="Detail">
-                                                <i class="bi bi-eye"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                @else
-                    <div class="text-center py-5">
-                        <i class="bi bi-inbox text-muted fs-1"></i>
-                        <p class="text-secondary-custom mt-2">Belum ada pengajuan peminjaman.</p>
-                    </div>
-                @endif
-            </div>
-        </div>
-    </div>
-
-    <!-- Peringatan Stok Menipis -->
-    <div class="col-lg-4">
-        <div class="card-custom h-100">
-            <div class="card-header-custom">
-                <div>
-                    <h5 class="mb-0 fw-bold">Peringatan Stok</h5>
-                    <p class="mb-0 small text-secondary-custom">Barang dengan stok menipis (≤ 4)</p>
-                </div>
-                <span class="badge bg-danger-subtle text-danger px-2 py-1 small fw-bold">Perlu Dicek</span>
-            </div>
-            <div class="card-body-custom">
-                @if ($lowStockItems->count() > 0)
-                    <div class="d-flex flex-column gap-3">
-                        @foreach ($lowStockItems as $lItem)
-                            <div class="p-3 rounded-3 border d-flex align-items-center justify-content-between" style="background-color: #FFFDFD; border-color: #FED7D7 !important;">
-                                <div class="overflow-hidden">
-                                    <div class="fw-bold small text-truncate text-dark">{{ $lItem->item_name }}</div>
-                                    <div class="small text-secondary-custom">{{ $lItem->category->category_name ?? '-' }} • Lokasi: {{ $lItem->location }}</div>
-                                </div>
-                                <div class="text-end flex-shrink-0 ms-2">
-                                    <span class="badge {{ $lItem->stock == 0 ? 'bg-danger text-white' : 'bg-warning text-dark' }} px-2 py-1 fs-6">
-                                        {{ $lItem->stock }} unit
-                                    </span>
-                                </div>
-                            </div>
+                <div class="table-custom-container">
+                    <table class="table-custom">
+                        <thead><tr><th>ID</th><th>Peminjam</th><th>Barang</th><th>Tanggal</th><th>Status</th><th></th></tr></thead>
+                        <tbody>
+                        @foreach ($recentApplications as $loan)
+                            <tr>
+                                <td class="font-monospace">#{{ str_pad($loan->id, 4, '0', STR_PAD_LEFT) }}</td>
+                                <td><div class="row-title">{{ $loan->user->name ?? 'User' }}</div><div class="row-sub">NIS: {{ $loan->user->nis ?? '-' }}</div></td>
+                                <td>@foreach ($loan->loanDetails as $detail)<div class="row-title">{{ $detail->item->item_name ?? 'Barang' }}</div><div class="row-sub">{{ $detail->quantity }} unit</div>@endforeach</td>
+                                <td>{{ \Carbon\Carbon::parse($loan->loan_date)->translatedFormat('d M Y') }}</td>
+                                <td>
+                                    @if ($loan->status === 'pending') <span class="badge-status badge-pending">Pending</span>
+                                    @elseif ($loan->status === 'approved') <span class="badge-status badge-approved">Disetujui</span>
+                                    @elseif ($loan->status === 'returned') <span class="badge-status badge-returned">Kembali</span>
+                                    @elseif ($loan->status === 'rejected') <span class="badge-status badge-rejected">Ditolak</span>
+                                    @endif
+                                </td>
+                                <td><a href="{{ route('admin.loans.show', $loan->id) }}" class="btn-outline-custom btn-sm-custom">Detail</a></td>
+                            </tr>
                         @endforeach
-                    </div>
+                        </tbody>
+                    </table>
+                </div>
                 @else
-                    <div class="text-center py-4 text-muted">
-                        <i class="bi bi-check-circle-fill text-success fs-2"></i>
-                        <p class="small mt-2 mb-0">Semua barang memiliki stok yang mencukupi.</p>
-                    </div>
+                <div class="empty-state"><div class="empty-state-icon"><i class="bi bi-inbox"></i></div><h3>Belum ada pengajuan</h3><p>Pengajuan peminjaman akan tampil di sini.</p></div>
                 @endif
             </div>
-        </div>
+        </section>
+    </div>
+    <div class="col-lg-4">
+        <section class="surface h-100">
+            <div class="surface-header">
+                <div><h2 class="surface-title">Stok menipis</h2><p class="surface-subtitle">Barang dengan stok 4 unit atau kurang.</p></div>
+            </div>
+            <div class="surface-body d-flex flex-column gap-2">
+                @forelse ($lowStockItems as $lItem)
+                    <div class="d-flex justify-content-between align-items-center gap-3 list-tile">
+                        <div class="overflow-hidden">
+                            <div class="fw-semibold text-truncate" style="font-size:.84rem;">{{ $lItem->item_name }}</div>
+                            <div class="small text-secondary-custom text-truncate">{{ $lItem->category->category_name ?? '-' }} &middot; {{ $lItem->location }}</div>
+                        </div>
+                        <span class="badge-status {{ $lItem->stock == 0 ? 'badge-rejected' : 'badge-pending' }}">{{ $lItem->stock }} unit</span>
+                    </div>
+                @empty
+                    <div class="text-secondary-custom small">Semua stok dalam kondisi aman.</div>
+                @endforelse
+            </div>
+        </section>
     </div>
 </div>
 @endsection

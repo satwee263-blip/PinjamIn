@@ -20,8 +20,8 @@
 
             <div class="card-body-custom">
                 <!-- Info Peminjaman Singkat -->
-                <div class="p-3 rounded-3 mb-4" style="background-color: var(--light-green-subtle); border: 1px solid var(--border-color);">
-                    <h6 class="fw-bold small text-uppercase" style="color: var(--dark-green);">Rincian Peminjaman Asli:</h6>
+                <div class="p-3 rounded-3 mb-4" style="background-color: var(--primary-faint); border: 1px solid var(--border-color);">
+                    <h6 class="fw-bold small text-uppercase text-secondary-custom">Rincian Peminjaman Asli:</h6>
                     <div class="row g-2 small mt-1">
                         <div class="col-md-3">
                             <span class="text-secondary-custom d-block">Tanggal Pinjam:</span>
@@ -34,7 +34,7 @@
                         <div class="col-md-6">
                             <span class="text-secondary-custom d-block">Barang yang Dipinjam:</span>
                             @foreach ($loan->loanDetails as $d)
-                                <span class="badge bg-white text-dark border me-1">
+                                <span class="badge  border me-1">
                                     {{ $d->item->item_name ?? 'Barang' }} ({{ $d->quantity }} unit)
                                 </span>
                             @endforeach
@@ -49,7 +49,7 @@
                         <div class="col-md-6">
                             <label for="return_date" class="form-label-custom">Tanggal Pengembalian Diterima <span class="text-danger">*</span></label>
                             <div class="input-group">
-                                <span class="input-group-text bg-white border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
+                                <span class="input-group-text  border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
                                     <i class="bi bi-calendar-check"></i>
                                 </span>
                                 <input type="date" name="return_date" id="return_date"
@@ -84,7 +84,7 @@
                         @enderror
                     </div>
 
-                    <div class="alert alert-info border-0 d-flex align-items-center mb-4" style="background-color: #E0F2FE; color: #0369A1; border-radius: 12px;">
+                    <div class="alert alert-info border-0 d-flex align-items-center mb-4" style="border-radius: 12px;">
                         <i class="bi bi-info-circle-fill fs-5 me-3"></i>
                         <div class="small">
                             <strong>Penting:</strong> Menekan tombol konfirmasi akan memperbarui status peminjaman menjadi <strong>Dikembalikan (Returned)</strong> dan secara otomatis menambah kembali kuantitas stok barang ke gudang inventaris sekolah.
@@ -103,3 +103,4 @@
     </div>
 </div>
 @endsection
+

@@ -30,10 +30,10 @@ class DatabaseSeeder extends Seeder
 
         // 2. 5 Akun Siswa
         $siswa1 = User::create([
-            'name' => 'Ahmad Pratama',
-            'nis' => '20241001',
-            'email' => 'ahmad@pinjamin.sch.id',
-            'password' => Hash::make('password123'),
+            'name' => 'Satria Fitra Nugraha',
+            'nis' => '12511350',
+            'email' => 'satriafitranugraha@smkwikrama.sch.id',
+            'password' => Hash::make('12511350'),
             'role' => 'siswa',
         ]);
 

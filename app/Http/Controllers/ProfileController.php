@@ -70,3 +70,4 @@ class ProfileController extends Controller
         return back()->with('success', 'Password Anda berhasil diperbarui!');
     }
 }
+

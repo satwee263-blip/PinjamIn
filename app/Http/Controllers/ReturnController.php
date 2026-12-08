@@ -151,3 +151,4 @@ class ReturnController extends Controller
         return view('admin.returns.show', compact('returnRecord'));
     }
 }
+

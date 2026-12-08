@@ -1,113 +1,79 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Login') - PinjamIn</title>
+    <title>@yield('title', 'Masuk') - PinjamIn</title>
 
-    <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5.3.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-    <!-- PinjamIn Custom Stylesheet -->
     <link rel="stylesheet" href="{{ asset('css/pinjamin.css') }}">
-    <style>
-        .auth-container {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #F0F8F5 0%, #E3F2EB 100%);
-            padding: 40px 20px;
-        }
-        .auth-card-wrapper {
-            max-width: 960px;
-            width: 100%;
-            background: #FFFFFF;
-            border-radius: 24px;
-            box-shadow: 0 16px 40px rgba(7, 59, 54, 0.08);
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-            display: flex;
-        }
-        .auth-banner-side {
-            flex: 1;
-            background: linear-gradient(145deg, #086052 0%, #159B68 100%);
-            color: #FFFFFF;
-            padding: 50px 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .auth-form-side {
-            flex: 1.1;
-            padding: 48px 44px;
-            background: #FFFFFF;
-        }
-        @media (max-width: 768px) {
-            .auth-card-wrapper {
-                flex-direction: column;
-            }
-            .auth-banner-side {
-                display: none;
-            }
-            .auth-form-side {
-                padding: 32px 24px;
-            }
-        }
-    </style>
     @stack('styles')
 </head>
 <body>
-    <div class="auth-container">
-        <div class="auth-card-wrapper">
-            <!-- Left Info Banner -->
-            <div class="auth-banner-side">
-                <div>
-                    <div class="d-flex align-items-center gap-3 mb-4">
-                        <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.6rem;">
-                            <i class="bi bi-box-seam"></i>
-                        </div>
+    <div class="auth-shell">
+        <aside class="auth-panel-brand" aria-label="Informasi PinjamIn">
+            <div>
+                <div class="d-flex align-items-center gap-3 mb-5">
+                    <div class="auth-brand-mark"><i class="bi bi-box-seam"></i></div>
+                    <div>
+                        <div class="auth-brand-name">PinjamIn</div>
+                        <div class="auth-brand-sub">Sistem Peminjaman Barang Sekolah</div>
+                    </div>
+                </div>
+
+                <p class="auth-kicker">Inventaris Sekolah</p>
+                <h2 class="auth-headline">Peminjaman barang yang tertib, tercatat, dan mudah dipantau.</h2>
+                <p class="auth-lead">PinjamIn membantu siswa mengajukan peminjaman dan membantu administrator mengelola persetujuan, pengembalian, serta laporan inventaris dalam satu sistem.</p>
+
+                <ul class="auth-aside-list">
+                    <li><i class="bi bi-check2-circle"></i><span>Pengajuan peminjaman tercatat dengan status yang jelas.</span></li>
+                    <li><i class="bi bi-check2-circle"></i><span>Persetujuan dan pengembalian diproses oleh administrator.</span></li>
+                    <li><i class="bi bi-check2-circle"></i><span>Riwayat transaksi dapat ditinjau kapan saja.</span></li>
+                </ul>
+
+                <div class="auth-brand-stats">
+                    <div class="auth-brand-stat">
+                        <div class="k">Terstruktur</div>
+                        <div class="l">Alur pengajuan</div>
+                    </div>
+                    <div class="auth-brand-stat">
+                        <div class="k">Transparan</div>
+                        <div class="l">Status real-time</div>
+                    </div>
+                    <div class="auth-brand-stat">
+                        <div class="k">Terpantau</div>
+                        <div class="l">Riwayat lengkap</div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-brand-footer">
+                &copy; {{ date('Y') }} PinjamIn. Sistem Informasi Peminjaman Barang Sekolah.
+            </div>
+        </aside>
+
+        <main class="auth-panel-form">
+            <div class="auth-form-wrap">
+                <div class="auth-form-card">
+                    <div class="auth-mobile-brand">
+                        <div class="auth-brand-mark" style="width:38px;height:38px;font-size:1.1rem;"><i class="bi bi-box-seam"></i></div>
                         <div>
-                            <h2 class="h3 fw-bold text-white mb-0">PinjamIn</h2>
-                            <p class="small text-white-50 mb-0">Sistem Peminjaman Sekolah</p>
+                            <div class="auth-brand-name" style="font-size:1.1rem;">PinjamIn</div>
+                            <div class="auth-brand-sub">Sistem Peminjaman Barang Sekolah</div>
                         </div>
                     </div>
-
-                    <h3 class="fw-bold text-white mt-4" style="font-size: 1.65rem; line-height: 1.3;">
-                        "Pinjam Mudah, Kelola Terarah."
-                    </h3>
-                    <p class="text-white-50 mt-3" style="font-size: 0.95rem; line-height: 1.6;">
-                        Platform digital resmi sekolah untuk peminjaman peralatan laboratorium, multimedia, fasilitas kelas, dan sarana olahraga secara transparan dan akuntabel.
-                    </p>
+                    @include('layouts.alerts')
+                    @yield('content')
                 </div>
-
-                <div class="pt-4 border-top border-white-50 mt-4">
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="d-flex align-items-center gap-2 small text-white-50">
-                            <i class="bi bi-shield-check text-white"></i> Terverifikasi Sistem
-                        </div>
-                        <div class="d-flex align-items-center gap-2 small text-white-50">
-                            <i class="bi bi-lightning-charge text-white"></i> Proses Cepat
-                        </div>
-                    </div>
-                </div>
+                <p class="auth-legal">&copy; {{ date('Y') }} PinjamIn &middot; Sistem Informasi Peminjaman Barang Sekolah</p>
             </div>
-
-            <!-- Right Form Side -->
-            <div class="auth-form-side">
-                @include('layouts.alerts')
-                @yield('content')
-            </div>
-        </div>
+        </main>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

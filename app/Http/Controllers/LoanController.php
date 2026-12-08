@@ -305,3 +305,4 @@ class LoanController extends Controller
         return view('admin.reports.index', compact('loans', 'status', 'startDate', 'endDate', 'totalLoans', 'totalItemsBorrowed'));
     }
 }
+

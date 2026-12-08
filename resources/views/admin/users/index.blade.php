@@ -54,7 +54,7 @@
             <form action="{{ route('admin.users.index') }}" method="GET" class="row g-2">
                 <div class="col-md-6">
                     <div class="input-group">
-                        <span class="input-group-text bg-white border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
+                        <span class="input-group-text  border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
                             <i class="bi bi-search"></i>
                         </span>
                         <input type="text" name="search" value="{{ $search }}"
@@ -159,7 +159,7 @@
                         <tr>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
-                                    <div class="user-avatar" style="{{ $u->role === 'admin' ? 'background-color: #EDE9FE; color: #6D28D9;' : '' }}">
+                                    <div class="user-avatar {{ $u->role === 'admin' ? 'admin' : '' }}">
                                         {{ strtoupper(substr($u->name, 0, 1)) }}
                                     </div>
                                     <div>
@@ -185,15 +185,15 @@
                                 <span class="font-monospace text-secondary-custom">{{ $u->nis ?? '-' }}</span>
                             </td>
                             <td>
-                                <small class="text-dark">{{ $u->email }}</small>
+                                <small class="" style="color:var(--text);">{{ $u->email }}</small>
                             </td>
                             <td>
                                 @if ($u->role === 'siswa')
-                                    <span class="badge bg-light text-secondary border">
+                                    <span class="badge badge-status badge-neutral">
                                         {{ $u->loans_count }} Peminjaman
                                     </span>
                                 @else
-                                    <span class="badge bg-light text-secondary border">
+                                    <span class="badge badge-status badge-neutral">
                                         {{ $u->approved_loans_count }} Approval / {{ $u->received_returns_count }} Return
                                     </span>
                                 @endif
@@ -295,3 +295,4 @@
 </script>
 @endpush
 @endsection
+

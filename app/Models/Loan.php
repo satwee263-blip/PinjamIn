@@ -54,3 +54,4 @@ class Loan extends Model
         return $this->hasOne(LoanReturn::class, 'loan_id');
     }
 }
+

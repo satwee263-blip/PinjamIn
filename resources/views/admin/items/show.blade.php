@@ -28,13 +28,13 @@
 <div class="row g-4 mb-4">
     <div class="col-lg-5">
         <div class="card-custom h-100">
-            <div style="height: 280px; background-color: #F0F6F3; display: flex; align-items: center; justify-content: center; position: relative;">
+            <div style="height: 280px; background-color: var(--surface-alt); display: flex; align-items: center; justify-content: center; position: relative;">
                 @if ($item->image)
                     <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->item_name }}" style="width: 100%; height: 100%; object-fit: cover;">
                 @else
-                    <i class="bi bi-box-seam" style="font-size: 6rem; color: #9ECBB7;"></i>
+                    <i class="bi bi-box-seam" style="font-size: 6rem; color: var(--text-dim);"></i>
                 @endif
-                <span class="position-absolute top-0 start-0 m-3 badge bg-white text-dark shadow-sm border">
+                <span class="position-absolute top-0 start-0 m-3 badge  shadow-sm border">
                     {{ $item->category->category_name ?? '-' }}
                 </span>
             </div>
@@ -42,24 +42,24 @@
             <div class="card-body-custom">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                     <h4 class="fw-bold mb-0 text-dark">{{ $item->item_name }}</h4>
-                    <span class="badge bg-light text-secondary border font-monospace">{{ $item->item_code }}</span>
+                    <span class="badge badge-status badge-neutral font-monospace">{{ $item->item_code }}</span>
                 </div>
 
-                <div class="my-3 p-3 rounded-3" style="background-color: var(--app-bg); border: 1px solid var(--border-color);">
+                <div class="my-3 p-3 rounded-3" style="background-color: var(--surface-alt); border: 1px solid var(--border-color);">
                     <div class="row g-3 small">
                         <div class="col-6">
                             <span class="text-secondary-custom d-block">Stok Tersedia:</span>
-                            <strong class="fs-6 {{ $item->stock > 0 ? 'text-success' : 'text-danger' }}">
+                            <strong class="fs-6 {{ $item->stock > 0 ? 'text-dark' : 'text-danger' }}">
                                 {{ $item->stock }} Unit
                             </strong>
                         </div>
                         <div class="col-6">
                             <span class="text-secondary-custom d-block">Kondisi:</span>
-                            <strong class="text-dark"><i class="bi bi-shield-check text-success me-1"></i> {{ $item->condition }}</strong>
+                            <strong class="" style="color:var(--text);"><i class="bi bi-shield-check text-secondary-custom me-1"></i> {{ $item->condition }}</strong>
                         </div>
                         <div class="col-12 pt-2 border-top">
                             <span class="text-secondary-custom d-block">Lokasi Penyimpanan:</span>
-                            <strong class="text-dark"><i class="bi bi-geo-alt text-success me-1"></i> {{ $item->location }}</strong>
+                            <strong class="" style="color:var(--text);"><i class="bi bi-geo-alt text-secondary-custom me-1"></i> {{ $item->location }}</strong>
                         </div>
                     </div>
                 </div>
@@ -140,3 +140,4 @@
     </div>
 </div>
 @endsection
+

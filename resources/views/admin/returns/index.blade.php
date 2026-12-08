@@ -8,21 +8,19 @@
 <!-- Tabs Navigation -->
 <ul class="nav nav-pills mb-4 gap-2" id="returnTabs" role="tablist">
     <li class="nav-item" role="presentation">
-        <a class="nav-link {{ $tab !== 'history' ? 'active' : 'bg-white border' }}"
-           style="{{ $tab !== 'history' ? 'background-color: var(--primary-green); color: #fff;' : 'color: var(--main-text);' }}"
+        <a class="nav-link {{ $tab !== 'history' ? 'active' : '' }}"
            href="{{ route('admin.returns.index', ['tab' => 'active']) }}">
             <i class="bi bi-clock-history me-1"></i> Perlu Dikembalikan (Peminjaman Aktif)
-            <span class="badge {{ $tab !== 'history' ? 'bg-white text-success' : 'bg-success text-white' }} ms-1">
+            <span class="badge ms-1 {{ $tab !== 'history' ? 'bg-dark text-white' : 'bg-secondary' }}">
                 {{ $activeLoans->total() }}
             </span>
         </a>
     </li>
     <li class="nav-item" role="presentation">
-        <a class="nav-link {{ $tab === 'history' ? 'active' : 'bg-white border' }}"
-           style="{{ $tab === 'history' ? 'background-color: var(--primary-green); color: #fff;' : 'color: var(--main-text);' }}"
+        <a class="nav-link {{ $tab === 'history' ? 'active' : '' }}"
            href="{{ route('admin.returns.index', ['tab' => 'history']) }}">
             <i class="bi bi-check2-all me-1"></i> Riwayat Pengembalian Selesai
-            <span class="badge {{ $tab === 'history' ? 'bg-white text-success' : 'bg-secondary text-white' }} ms-1">
+            <span class="badge ms-1 {{ $tab === 'history' ? 'bg-dark text-white' : 'bg-secondary' }}">
                 {{ $returnedRecords->total() }}
             </span>
         </a>
@@ -35,7 +33,7 @@
         <input type="hidden" name="tab" value="{{ $tab }}">
         <div class="col-md-9">
             <div class="input-group">
-                <span class="input-group-text bg-white border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
+                <span class="input-group-text  border-end-0" style="border-color: var(--border-color); color: var(--secondary-text);">
                     <i class="bi bi-search"></i>
                 </span>
                 <input type="text" name="search" value="{{ $search }}"
@@ -88,7 +86,7 @@
                                 </td>
                                 <td>
                                     @foreach ($loan->loanDetails as $d)
-                                        <div class="text-dark"><strong>{{ $d->item->item_name ?? 'Barang' }}</strong> ({{ $d->quantity }} unit)</div>
+                                        <div class="" style="color:var(--text);"><strong>{{ $d->item->item_name ?? 'Barang' }}</strong> ({{ $d->quantity }} unit)</div>
                                     @endforeach
                                 </td>
                                 <td>{{ \Carbon\Carbon::parse($loan->loan_date)->translatedFormat('d M Y') }}</td>
@@ -101,7 +99,7 @@
                                     @if ($isOverdue)
                                         <span class="badge bg-danger text-white">Melewati Batas!</span>
                                     @else
-                                        <span class="badge bg-success-subtle text-success">Aktif</span>
+                                        <span class="badge-status badge-approved">Aktif</span>
                                     @endif
                                 </td>
                                 <td class="text-end">
@@ -113,7 +111,7 @@
                         @empty
                             <tr>
                                 <td colspan="7" class="text-center py-5 text-muted">
-                                    <i class="bi bi-check2-circle fs-2 text-success"></i>
+                                    <i class="bi bi-check2-circle fs-2 text-secondary-custom"></i>
                                     <p class="mt-2 mb-0">Tidak ada peminjaman aktif yang perlu dikembalikan saat ini.</p>
                                 </td>
                             </tr>
@@ -159,7 +157,7 @@
                             <tr>
                                 <td class="fw-bold font-monospace">#RET-{{ str_pad($record->id, 4, '0', STR_PAD_LEFT) }}</td>
                                 <td class="font-monospace">
-                                    <a href="{{ route('admin.loans.show', $record->loan_id) }}" class="text-success text-decoration-none fw-bold">
+                                    <a href="{{ route('admin.loans.show', $record->loan_id) }}" class="text-dark text-decoration-none fw-bold">
                                         #{{ str_pad($record->loan_id, 4, '0', STR_PAD_LEFT) }}
                                     </a>
                                 </td>
@@ -176,8 +174,8 @@
                                     <div class="fw-semibold text-dark">{{ \Carbon\Carbon::parse($record->return_date)->translatedFormat('d M Y') }}</div>
                                 </td>
                                 <td>
-                                    <span class="badge bg-light text-dark border">
-                                        <i class="bi bi-shield-check text-success me-1"></i> {{ $record->condition }}
+                                    <span class="badge border">
+                                        <i class="bi bi-shield-check text-secondary-custom me-1"></i> {{ $record->condition }}
                                     </span>
                                 </td>
                                 <td>
@@ -210,3 +208,4 @@
     </div>
 @endif
 @endsection
+
