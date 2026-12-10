@@ -14,14 +14,14 @@ class CategoryController extends Controller
     {
         $search = $request->query('search');
 
-        $categories = Category::withCount('items')
-            ->when($search, function ($query, $search) {
-                return $query->where('category_name', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
-            })
-            ->latest()
-            ->paginate(10)
-            ->withQueryString();
+        $query = Category::withCount('items');
+
+        if (! empty($search)) {
+            $query->where('category_name', 'like', "%{$search}%")
+                ->orWhere('description', 'like', "%{$search}%");
+        }
+
+        $categories = $query->latest()->paginate(10)->withQueryString();
 
         return view('admin.categories.index', compact('categories', 'search'));
     }
@@ -49,8 +49,10 @@ class CategoryController extends Controller
     /**
      * Perbarui data kategori.
      */
-    public function update(Request $request, Category $category)
+    public function update(Request $request, $id)
     {
+        $category = Category::findOrFail($id);
+
         $validated = $request->validate([
             'category_name' => ['required', 'string', 'max:100', 'unique:categories,category_name,' . $category->id],
             'description' => ['nullable', 'string'],
@@ -69,8 +71,10 @@ class CategoryController extends Controller
     /**
      * Hapus kategori barang.
      */
-    public function destroy(Category $category)
+    public function destroy($id)
     {
+        $category = Category::findOrFail($id);
+
         // Cegah penghapusan jika kategori masih memiliki relasi barang
         if ($category->items()->count() > 0) {
             return redirect()->route('admin.categories.index')
@@ -83,4 +87,3 @@ class CategoryController extends Controller
             ->with('success', 'Kategori barang berhasil dihapus.');
     }
 }
-

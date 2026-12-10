@@ -56,7 +56,7 @@ class PinjamInSystemTest extends TestCase
 
         // Siswa
         $responseStudent = $this->post(route('login'), [
-            'email' => 'ahmad@pinjamin.sch.id',
+            'email' => 'siti@pinjamin.sch.id',
             'password' => 'password123',
         ]);
         $responseStudent->assertRedirect(route('student.dashboard'));
@@ -149,5 +149,39 @@ class PinjamInSystemTest extends TestCase
         $loan->loanDetails()->delete();
         $loan->delete();
         $item->delete();
+    }
+
+    public function test_admin_can_view_loan_detail_and_export_excel_for_items_and_loans(): void
+    {
+        $admin = User::where('role', 'admin')->firstOrFail();
+        $loan = Loan::firstOrFail();
+        $item = Item::firstOrFail();
+
+        // 1. Detail peminjaman admin harus berhasil (bukan 500 error relasi)
+        $responseDetail = $this->actingAs($admin)->get(route('admin.loans.show', $loan->id));
+        $responseDetail->assertStatus(200);
+
+        // 2. Halaman data barang & detail barang (barcode) harus berhasil
+        $this->actingAs($admin)->get(route('admin.items.index'))->assertStatus(200)->assertSee('item-barcode');
+        $this->actingAs($admin)->get(route('admin.items.show', $item->id))->assertStatus(200)->assertSee('detailBarcode');
+
+        // 3. Halaman laporan PDF print-friendly
+        $this->actingAs($admin)->get(route('admin.reports.index'))->assertStatus(200)->assertSee('no-print');
+
+        // 4. Export Excel Data Barang
+        $responseItemsExcel = $this->actingAs($admin)->get(route('admin.items.export'));
+        $responseItemsExcel->assertStatus(200);
+        $this->assertStringContainsString(
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            $responseItemsExcel->headers->get('Content-Type')
+        );
+
+        // 5. Export Excel Data Peminjaman
+        $responseLoansExcel = $this->actingAs($admin)->get(route('admin.loans.export'));
+        $responseLoansExcel->assertStatus(200);
+        $this->assertStringContainsString(
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            $responseLoansExcel->headers->get('Content-Type')
+        );
     }
 }

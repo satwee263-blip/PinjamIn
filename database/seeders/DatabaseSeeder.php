@@ -19,14 +19,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Akun Admin
-        $admin = User::create([
-            'name' => 'Administrator Sekolah',
-            'nis' => null,
-            'email' => 'admin@pinjamin.sch.id',
-            'password' => Hash::make('password123'),
-            'role' => 'admin',
+        // 1. Akun Admin (melalui AdminSeeder)
+        $this->call([
+            AdminSeeder::class,
         ]);
+
+        $admin = User::where('email', 'admin@pinjamin.sch.id')->firstOrFail();
 
         // 2. 5 Akun Siswa
         $siswa1 = User::create([

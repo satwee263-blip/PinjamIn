@@ -37,7 +37,10 @@
             </form>
         </div>
 
-        <div class="col-lg-4 text-lg-end">
+        <div class="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
+            <a href="{{ route('admin.items.export', request()->query()) }}" class="btn btn-outline-custom">
+                <i class="bi bi-file-earmark-excel text-success me-1"></i> Export Excel
+            </a>
             <a href="{{ route('admin.items.create') }}" class="btn btn-primary-custom">
                 <i class="bi bi-plus-circle me-1"></i> Tambah Barang Baru
             </a>
@@ -60,6 +63,7 @@
                 <thead>
                     <tr>
                         <th>Barang & Kode</th>
+                        <th>Barcode</th>
                         <th>Kategori</th>
                         <th>Stok Tersedia</th>
                         <th>Kondisi</th>
@@ -83,6 +87,17 @@
                                         <div class="fw-bold text-dark">{{ $item->item_name }}</div>
                                         <small class="text-secondary-custom font-monospace">{{ $item->item_code }}</small>
                                     </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-inline-block bg-white p-1 px-2 rounded border text-center">
+                                    <svg class="item-barcode"
+                                         jsbarcode-format="CODE128"
+                                         jsbarcode-value="{{ $item->item_code }}"
+                                         jsbarcode-height="26"
+                                         jsbarcode-width="1.2"
+                                         jsbarcode-fontSize="10"
+                                         jsbarcode-margin="2"></svg>
                                 </div>
                             </td>
                             <td>
@@ -134,7 +149,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center py-5 text-muted">
+                            <td colspan="7" class="text-center py-5 text-muted">
                                 <i class="bi bi-inbox fs-2"></i>
                                 <p class="mt-2 mb-0">Tidak ada data barang yang sesuai.</p>
                             </td>
@@ -151,5 +166,16 @@
         @endif
     </div>
 </div>
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof JsBarcode !== 'undefined') {
+            JsBarcode('.item-barcode').init();
+        }
+    });
+</script>
+@endpush
 @endsection
 

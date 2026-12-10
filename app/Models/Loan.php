@@ -2,24 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+#[Fillable(['user_id', 'approved_by', 'loan_date', 'due_date', 'status', 'purpose'])]
 class Loan extends Model
 {
     use HasFactory;
-
-    protected $fillable = [
-        'user_id',
-        'approved_by',
-        'loan_date',
-        'due_date',
-        'status',
-        'purpose',
-    ];
 
     protected function casts(): array
     {
@@ -54,4 +47,3 @@ class Loan extends Model
         return $this->hasOne(LoanReturn::class, 'loan_id');
     }
 }
-

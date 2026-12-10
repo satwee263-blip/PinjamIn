@@ -6,12 +6,17 @@
 
 @section('content')
 <!-- Filter & Print Toolbar -->
-<div class="card-custom p-3 p-md-4 mb-4">
+<div class="card-custom p-3 p-md-4 mb-4 no-print">
     <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom flex-wrap gap-2">
         <h5 class="fw-bold mb-0">Filter Data Laporan</h5>
-        <button type="button" class="btn btn-primary-custom" onclick="window.print()">
-            <i class="bi bi-printer me-1"></i> Cetak / Ekspor PDF
-        </button>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ route('admin.loans.export', request()->query()) }}" class="btn btn-outline-custom">
+                <i class="bi bi-file-earmark-excel text-success me-1"></i> Export Excel (.xlsx)
+            </a>
+            <button type="button" class="btn btn-primary-custom" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Cetak / Ekspor PDF
+            </button>
+        </div>
     </div>
 
     <form action="{{ route('admin.reports.index') }}" method="GET" class="row g-3 align-items-end">
@@ -44,7 +49,7 @@
 </div>
 
 <!-- Summary Metric Cards -->
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-4 no-print">
     <div class="col-md-6">
         <div class="stat-card">
             <div>
@@ -152,7 +157,7 @@
         </div>
 
         @if ($loans->hasPages())
-            <div class="p-3 d-flex justify-content-center">
+            <div class="p-3 d-flex justify-content-center no-print">
                 {{ $loans->links('pagination::bootstrap-5') }}
             </div>
         @endif

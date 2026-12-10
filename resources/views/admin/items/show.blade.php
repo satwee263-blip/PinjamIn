@@ -64,11 +64,24 @@
                     </div>
                 </div>
 
-                <div>
+                <div class="mb-3">
                     <h6 class="fw-bold small text-uppercase text-secondary-custom">Deskripsi:</h6>
                     <p class="small text-secondary-custom mb-0" style="line-height: 1.6;">
                         {{ $item->description ?? 'Tidak ada keterangan tambahan.' }}
                     </p>
+                </div>
+
+                <!-- Barcode Inventaris -->
+                <div class="p-3 rounded-3 border bg-white text-center">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-bold text-uppercase" style="color: #073B36;">Barcode Inventaris</span>
+                        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 no-print" onclick="printBarcodeLabel()">
+                            <i class="bi bi-printer me-1"></i> Cetak Label
+                        </button>
+                    </div>
+                    <div id="barcodePrintArea" class="py-1">
+                        <svg id="detailBarcode"></svg>
+                    </div>
                 </div>
             </div>
         </div>
@@ -139,5 +152,33 @@
         </div>
     </div>
 </div>
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof JsBarcode !== 'undefined') {
+            JsBarcode('#detailBarcode', @json($item->item_code), {
+                format: 'CODE128',
+                width: 2,
+                height: 55,
+                displayValue: true,
+                fontSize: 13,
+                margin: 4
+            });
+        }
+    });
+
+    function printBarcodeLabel() {
+        const svgContent = document.getElementById('barcodePrintArea').innerHTML;
+        const win = window.open('', '_blank', 'width=420,height=320');
+        win.document.write('<!DOCTYPE html><html><head><title>Label Barcode - {{ $item->item_code }}</title>');
+        win.document.write('<style>body{font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:90vh;margin:0;} .label{border:1px dashed #333;padding:16px 24px;text-align:center;border-radius:8px;} h4{margin:0 0 8px 0;font-size:14px;} p{margin:6px 0 0 0;font-size:11px;color:#555;}</style>');
+        win.document.write('</head><body><div class="label"><h4>{{ addslashes($item->item_name) }}</h4>' + svgContent + '<p>PinjamIn &bull; {{ addslashes($item->location) }}</p></div></body></html>');
+        win.document.close();
+        win.focus();
+        setTimeout(() => { win.print(); }, 250);
+    }
+</script>
+@endpush
 @endsection
 

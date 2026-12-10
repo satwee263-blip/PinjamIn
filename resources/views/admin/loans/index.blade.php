@@ -60,11 +60,14 @@
 
 <!-- Table Card -->
 <div class="card-custom">
-    <div class="card-header-custom">
+    <div class="card-header-custom flex-wrap gap-2">
         <div>
             <h5 class="mb-0 fw-bold">Daftar Pengajuan Peminjaman</h5>
             <p class="mb-0 small text-secondary-custom">Total ditemukan: {{ $loans->total() }} catatan</p>
         </div>
+        <a href="{{ route('admin.loans.export', request()->query()) }}" class="btn btn-sm btn-outline-custom">
+            <i class="bi bi-file-earmark-excel text-success me-1"></i> Export Excel (.xlsx)
+        </a>
     </div>
 
     <div class="card-body-custom p-0">
@@ -97,7 +100,9 @@
                             </td>
                             <td>
                                 @foreach ($loan->loanDetails as $detail)
-                                    <span class="badge border px-2 py-1">{{ $detail->quantity }} unit</span>
+                                  <span class="badge bg-white text-black border px-2 py-1">
+                                    {{ $detail->quantity }} unit
+                                   </span>
                                 @endforeach
                             </td>
                             <td>

@@ -2,23 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[Table('returns')]
+#[Fillable(['loan_id', 'received_by', 'return_date', 'condition', 'notes'])]
 class LoanReturn extends Model
 {
     use HasFactory;
-
-    protected $table = 'returns';
-
-    protected $fillable = [
-        'loan_id',
-        'received_by',
-        'return_date',
-        'condition',
-        'notes',
-    ];
 
     protected function casts(): array
     {
@@ -37,4 +31,3 @@ class LoanReturn extends Model
         return $this->belongsTo(User::class, 'received_by');
     }
 }
-

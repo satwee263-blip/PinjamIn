@@ -17,20 +17,21 @@ class UserController extends Controller
         $role = $request->query('role');
         $search = $request->query('search');
 
-        $users = User::withCount(['loans', 'approvedLoans', 'receivedReturns'])
-            ->when($role, function ($query, $role) {
-                return $query->where('role', $role);
-            })
-            ->when($search, function ($query, $search) {
-                return $query->where(function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%")
-                        ->orWhere('email', 'like', "%{$search}%")
-                        ->orWhere('nis', 'like', "%{$search}%");
-                });
-            })
-            ->latest()
-            ->paginate(10)
-            ->withQueryString();
+        $query = User::withCount(['loans', 'approvedLoans', 'receivedReturns']);
+
+        if (! empty($role)) {
+            $query->where('role', $role);
+        }
+
+        if (! empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('nis', 'like', "%{$search}%");
+            });
+        }
+
+        $users = $query->latest()->paginate(10)->withQueryString();
 
         $adminCount = User::where('role', 'admin')->count();
         $studentCount = User::where('role', 'siswa')->count();
@@ -75,8 +76,10 @@ class UserController extends Controller
     /**
      * Perbarui data pengguna oleh Admin.
      */
-    public function update(Request $request, User $user)
+    public function update(Request $request, $id)
     {
+        $user = User::findOrFail($id);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'role' => ['required', 'in:admin,siswa'],
@@ -99,7 +102,7 @@ class UserController extends Controller
             'email' => $validated['email'],
         ];
 
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $updateData['password'] = Hash::make($validated['password']);
         }
 
@@ -112,8 +115,10 @@ class UserController extends Controller
     /**
      * Hapus akun pengguna oleh Admin.
      */
-    public function destroy(User $user)
+    public function destroy($id)
     {
+        $user = User::findOrFail($id);
+
         // Cegah admin menghapus dirinya sendiri
         if ($user->id === Auth::id()) {
             return redirect()->route('admin.users.index')
@@ -137,4 +142,3 @@ class UserController extends Controller
             ->with('success', 'Akun pengguna berhasil dihapus.');
     }
 }
-

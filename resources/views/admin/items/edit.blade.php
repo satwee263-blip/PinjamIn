@@ -58,6 +58,9 @@
                             @error('item_code')
                                 <div class="text-danger small mt-1">{{ $message }}</div>
                             @enderror
+                            <div id="barcodePreviewBox" class="mt-2 p-2 bg-white border rounded text-center">
+                                <svg id="barcodePreview"></svg>
+                            </div>
                         </div>
 
                         <div class="col-md-4">
@@ -129,5 +132,38 @@
         </div>
     </div>
 </div>
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const codeInput = document.getElementById('item_code');
+        const previewBox = document.getElementById('barcodePreviewBox');
+
+        function renderBarcode() {
+            const val = codeInput.value.trim();
+            if (val && typeof JsBarcode !== 'undefined') {
+                previewBox.style.display = 'block';
+                try {
+                    JsBarcode('#barcodePreview', val, {
+                        format: 'CODE128',
+                        width: 1.5,
+                        height: 36,
+                        displayValue: true,
+                        fontSize: 11,
+                        margin: 2
+                    });
+                } catch (e) {
+                    previewBox.style.display = 'none';
+                }
+            } else {
+                previewBox.style.display = 'none';
+            }
+        }
+
+        codeInput.addEventListener('input', renderBarcode);
+        renderBarcode();
+    });
+</script>
+@endpush
 @endsection
 

@@ -37,7 +37,11 @@
 
                         <div class="mb-4">
                             <div class="detail-label">Deskripsi</div>
-                            <p class="text-secondary-custom mb-0">{{ $item->description ?: 'Tidak ada deskripsi detail untuk barang ini.' }}</p>
+                        <div class="mb-4">
+                            <p class="text-secondary-custom mb-3">{{ $item->description ?: 'Tidak ada deskripsi detail untuk barang ini.' }}</p>
+                            <div class="p-2 px-3 bg-white border rounded d-inline-block text-center">
+                                <svg id="studentItemBarcode"></svg>
+                            </div>
                         </div>
 
                         @if ($item->stock > 0)
@@ -84,4 +88,21 @@
         @endif
     </div>
 </div>
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof JsBarcode !== 'undefined') {
+            JsBarcode('#studentItemBarcode', @json($item->item_code), {
+                format: 'CODE128',
+                width: 1.6,
+                height: 40,
+                displayValue: true,
+                fontSize: 11,
+                margin: 2
+            });
+        }
+    });
+</script>
+@endpush
 @endsection

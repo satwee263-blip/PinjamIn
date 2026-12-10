@@ -6,7 +6,11 @@ use App\Models\Category;
 use App\Models\Item;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class ItemController extends Controller
 {
@@ -17,31 +21,32 @@ class ItemController extends Controller
     {
         $search = $request->query('search');
         $categoryId = $request->query('category');
-        $availability = $request->query('availability'); // 'available', 'out_of_stock', 'all'
+        $availability = $request->query('availability');
 
         $categories = Category::orderBy('category_name')->get();
 
-        $items = Item::with('category')
-            ->when($search, function ($query, $search) {
-                return $query->where(function ($q) use ($search) {
-                    $q->where('item_name', 'like', "%{$search}%")
-                        ->orWhere('item_code', 'like', "%{$search}%")
-                        ->orWhere('location', 'like', "%{$search}%")
-                        ->orWhere('description', 'like', "%{$search}%");
-                });
-            })
-            ->when($categoryId, function ($query, $categoryId) {
-                return $query->where('category_id', $categoryId);
-            })
-            ->when($availability === 'available', function ($query) {
-                return $query->where('stock', '>', 0);
-            })
-            ->when($availability === 'out_of_stock', function ($query) {
-                return $query->where('stock', '<=', 0);
-            })
-            ->latest()
-            ->paginate(12)
-            ->withQueryString();
+        $query = Item::with('category');
+
+        if (! empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('item_name', 'like', "%{$search}%")
+                    ->orWhere('item_code', 'like', "%{$search}%")
+                    ->orWhere('location', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        if (! empty($categoryId)) {
+            $query->where('category_id', $categoryId);
+        }
+
+        if ($availability === 'available') {
+            $query->where('stock', '>', 0);
+        } elseif ($availability === 'out_of_stock') {
+            $query->where('stock', '<=', 0);
+        }
+
+        $items = $query->latest()->paginate(12)->withQueryString();
 
         return view('student.items.index', compact('items', 'categories', 'search', 'categoryId', 'availability'));
     }
@@ -49,9 +54,9 @@ class ItemController extends Controller
     /**
      * Detail barang untuk Siswa.
      */
-    public function show(Item $item)
+    public function show($id)
     {
-        $item->load('category');
+        $item = Item::with('category')->findOrFail($id);
 
         $relatedItems = Item::with('category')
             ->where('category_id', $item->category_id)
@@ -73,20 +78,21 @@ class ItemController extends Controller
 
         $categories = Category::orderBy('category_name')->get();
 
-        $items = Item::with('category')
-            ->when($search, function ($query, $search) {
-                return $query->where(function ($q) use ($search) {
-                    $q->where('item_name', 'like', "%{$search}%")
-                        ->orWhere('item_code', 'like', "%{$search}%")
-                        ->orWhere('location', 'like', "%{$search}%");
-                });
-            })
-            ->when($categoryId, function ($query, $categoryId) {
-                return $query->where('category_id', $categoryId);
-            })
-            ->latest()
-            ->paginate(10)
-            ->withQueryString();
+        $query = Item::with('category');
+
+        if (! empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('item_name', 'like', "%{$search}%")
+                    ->orWhere('item_code', 'like', "%{$search}%")
+                    ->orWhere('location', 'like', "%{$search}%");
+            });
+        }
+
+        if (! empty($categoryId)) {
+            $query->where('category_id', $categoryId);
+        }
+
+        $items = $query->latest()->paginate(10)->withQueryString();
 
         return view('admin.items.index', compact('items', 'categories', 'search', 'categoryId'));
     }
@@ -97,6 +103,7 @@ class ItemController extends Controller
     public function adminCreate()
     {
         $categories = Category::orderBy('category_name')->get();
+
         return view('admin.items.create', compact('categories'));
     }
 
@@ -142,11 +149,10 @@ class ItemController extends Controller
     /**
      * Tampilkan detail barang untuk Admin.
      */
-    public function adminShow(Item $item)
+    public function adminShow($id)
     {
-        $item->load(['category', 'loanDetails.loan.user']);
+        $item = Item::with(['category', 'loanDetails.loan.user'])->findOrFail($id);
 
-        // Riwayat peminjaman untuk barang ini
         $loanHistory = $item->loanDetails()
             ->with(['loan.user', 'loan.return'])
             ->latest()
@@ -159,17 +165,21 @@ class ItemController extends Controller
     /**
      * Form edit barang untuk Admin.
      */
-    public function adminEdit(Item $item)
+    public function adminEdit($id)
     {
+        $item = Item::findOrFail($id);
         $categories = Category::orderBy('category_name')->get();
+
         return view('admin.items.edit', compact('item', 'categories'));
     }
 
     /**
      * Perbarui data barang oleh Admin.
      */
-    public function adminUpdate(Request $request, Item $item)
+    public function adminUpdate(Request $request, $id)
     {
+        $item = Item::findOrFail($id);
+
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
             'item_name' => ['required', 'string', 'max:100'],
@@ -192,7 +202,6 @@ class ItemController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            // Hapus gambar lama jika ada
             if ($item->image && Storage::disk('public')->exists($item->image)) {
                 Storage::disk('public')->delete($item->image);
             }
@@ -209,15 +218,15 @@ class ItemController extends Controller
     /**
      * Hapus barang oleh Admin.
      */
-    public function adminDestroy(Item $item)
+    public function adminDestroy($id)
     {
-        // Cegah penghapusan jika barang sudah memiliki riwayat peminjaman
+        $item = Item::findOrFail($id);
+
         if ($item->loanDetails()->count() > 0) {
             return redirect()->route('admin.items.index')
                 ->with('error', 'Barang "' . $item->item_name . '" tidak dapat dihapus karena tercatat dalam transaksi peminjaman.');
         }
 
-        // Hapus file gambar jika ada
         if ($item->image && Storage::disk('public')->exists($item->image)) {
             Storage::disk('public')->delete($item->image);
         }
@@ -227,5 +236,94 @@ class ItemController extends Controller
         return redirect()->route('admin.items.index')
             ->with('success', 'Barang berhasil dihapus dari inventaris.');
     }
-}
 
+    /**
+     * Export data barang ke file Excel (.xlsx).
+     */
+    public function adminExportExcel(Request $request)
+    {
+        $search = $request->query('search');
+        $categoryId = $request->query('category');
+
+        $query = Item::with('category');
+
+        if (! empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('item_name', 'like', "%{$search}%")
+                    ->orWhere('item_code', 'like', "%{$search}%")
+                    ->orWhere('location', 'like', "%{$search}%");
+            });
+        }
+
+        if (! empty($categoryId)) {
+            $query->where('category_id', $categoryId);
+        }
+
+        $items = $query->latest()->get();
+
+        $spreadsheet = new Spreadsheet;
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setTitle('Data Barang');
+
+        // Judul Laporan
+        $sheet->setCellValue('A1', 'DATA INVENTARIS BARANG SEKOLAH - PINJAMIN');
+        $sheet->mergeCells('A1:H1');
+        $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(14);
+        $sheet->getStyle('A1')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+
+        $sheet->setCellValue('A2', 'Diekspor pada: ' . now()->translatedFormat('d F Y, H:i') . ' WIB');
+        $sheet->mergeCells('A2:H2');
+        $sheet->getStyle('A2')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+
+        // Header Kolom
+        $headers = ['No', 'Kode Barang / Barcode', 'Nama Barang', 'Kategori', 'Stok', 'Kondisi', 'Lokasi Penyimpanan', 'Deskripsi'];
+        $colLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+        foreach ($headers as $idx => $header) {
+            $cell = $colLetters[$idx] . '4';
+            $sheet->setCellValue($cell, $header);
+        }
+
+        $sheet->getStyle('A4:H4')->applyFromArray([
+            'font' => ['bold' => true, 'color' => ['rgb' => 'FFFFFF']],
+            'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['rgb' => '159B68']],
+            'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER, 'vertical' => Alignment::VERTICAL_CENTER],
+            'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN, 'color' => ['rgb' => 'CCCCCC']]],
+        ]);
+        $sheet->getRowDimension(4)->setRowHeight(24);
+
+        // Isi Data
+        $row = 5;
+        foreach ($items as $index => $item) {
+            $sheet->setCellValue('A' . $row, $index + 1);
+            $sheet->setCellValue('B' . $row, $item->item_code);
+            $sheet->setCellValue('C' . $row, $item->item_name);
+            $sheet->setCellValue('D' . $row, $item->category->category_name ?? '-');
+            $sheet->setCellValue('E' . $row, $item->stock);
+            $sheet->setCellValue('F' . $row, $item->condition);
+            $sheet->setCellValue('G' . $row, $item->location);
+            $sheet->setCellValue('H' . $row, $item->description ?? '-');
+
+            $sheet->getStyle("A{$row}:H{$row}")->applyFromArray([
+                'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN, 'color' => ['rgb' => 'DCEBE5']]],
+                'alignment' => ['vertical' => Alignment::VERTICAL_CENTER],
+            ]);
+            $sheet->getStyle("A{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("E{$row}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $row++;
+        }
+
+        foreach ($colLetters as $col) {
+            $sheet->getColumnDimension($col)->setAutoSize(true);
+        }
+
+        $filename = 'data-barang-pinjamin-' . date('Y-m-d') . '.xlsx';
+
+        return response()->streamDownload(function () use ($spreadsheet) {
+            $writer = new Xlsx($spreadsheet);
+            $writer->save('php://output');
+        }, $filename, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ]);
+    }
+}
